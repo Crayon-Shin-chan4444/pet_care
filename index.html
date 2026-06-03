@@ -394,6 +394,108 @@
       width: 100%;
     }
 
+    .testimonials {
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .testimonial-wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .testimonial-mask {
+      position: relative;
+      overflow: hidden;
+      padding: 8px 0;
+    }
+
+    .testimonial-mask::before,
+    .testimonial-mask::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      z-index: 2;
+      width: clamp(52px, 8vw, 112px);
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .testimonial-mask::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--soft) 0%, rgba(243, 248, 243, 0) 100%);
+    }
+
+    .testimonial-mask::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--soft) 0%, rgba(243, 248, 243, 0) 100%);
+    }
+
+    .testimonial-track {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      animation: testimonial-scroll 34s linear infinite;
+    }
+
+    .testimonial-mask:hover .testimonial-track {
+      animation-play-state: paused;
+    }
+
+    .testimonial-card {
+      flex: 0 0 min(82vw, 360px);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(45, 75, 65, 0.08);
+    }
+
+    .testimonial-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .testimonial-card .pet {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .testimonial-card .rating {
+      flex: 0 0 auto;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: var(--leaf);
+      background: rgba(47, 123, 101, 0.1);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .testimonial-card .quote {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @keyframes testimonial-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 9px));
+      }
+    }
+
     .space-carousel {
       position: relative;
       width: min(1180px, 100%);
@@ -642,6 +744,12 @@
       color: var(--muted);
       background: #f7faf5;
       font-size: 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testimonial-track {
+        animation: none;
+      }
     }
 
     @media (max-width: 920px) {
@@ -949,6 +1057,139 @@
           <button class="space-dot is-active" type="button" aria-label="查看独立洗护区"></button>
           <button class="space-dot" type="button" aria-label="查看吹干造型区"></button>
           <button class="space-dot" type="button" aria-label="查看接待等候区"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="section-head">
+        <h2>宠物主人反馈</h2>
+        <p>暂未放置真实客户原文时，可以先用这些场景化反馈呈现服务重点，后续再替换为门店收集到的评价。</p>
+      </div>
+      <div class="testimonial-wrap">
+        <div class="testimonial-mask">
+          <div class="testimonial-track">
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>团团的主人</h3>
+                  <p class="pet">8岁比熊｜皮肤敏感</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“之前洗护后容易抓痒，这次护理前先看了皮肤状态，沐浴露也换成更温和的。回家两天都很放松，毛也蓬得很自然。”</p>
+            </article>
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>奶油的主人</h3>
+                  <p class="pet">英短｜怕吹风</p>
+                </div>
+                <span class="rating">4.9</span>
+              </div>
+              <p class="quote">“店员会分段吹干，中间让它休息，不是一口气硬吹。接回来的时候情绪很稳定，耳朵和脚底也清理得很细。”</p>
+            </article>
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>豆包的主人</h3>
+                  <p class="pet">柴犬｜换毛期</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“换毛季家里到处都是毛，做完深层梳理后明显少很多。护理记录里还写了回家梳毛重点，这点特别贴心。”</p>
+            </article>
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>布丁的主人</h3>
+                  <p class="pet">贵宾｜造型修剪</p>
+                </div>
+                <span class="rating">4.8</span>
+              </div>
+              <p class="quote">“没有把脸修得太夸张，会先确认想要的长度和轮廓。成品干净清爽，拍照很好看，也不影响它日常活动。”</p>
+            </article>
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>芝麻的主人</h3>
+                  <p class="pet">幼犬｜第一次洗护</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“第一次来很紧张，店里先让它适应环境，再慢慢接触水和吹风机。整个过程比我想象中轻松很多。”</p>
+            </article>
+            <article class="testimonial-card">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>小鱼的主人</h3>
+                  <p class="pet">长毛猫｜轻微打结</p>
+                </div>
+                <span class="rating">4.9</span>
+              </div>
+              <p class="quote">“没有直接剃掉，先评估打结位置，再一点点开结。处理完毛顺了很多，也提醒了哪些部位以后要多梳。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>团团的主人</h3>
+                  <p class="pet">8岁比熊｜皮肤敏感</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“之前洗护后容易抓痒，这次护理前先看了皮肤状态，沐浴露也换成更温和的。回家两天都很放松，毛也蓬得很自然。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>奶油的主人</h3>
+                  <p class="pet">英短｜怕吹风</p>
+                </div>
+                <span class="rating">4.9</span>
+              </div>
+              <p class="quote">“店员会分段吹干，中间让它休息，不是一口气硬吹。接回来的时候情绪很稳定，耳朵和脚底也清理得很细。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>豆包的主人</h3>
+                  <p class="pet">柴犬｜换毛期</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“换毛季家里到处都是毛，做完深层梳理后明显少很多。护理记录里还写了回家梳毛重点，这点特别贴心。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>布丁的主人</h3>
+                  <p class="pet">贵宾｜造型修剪</p>
+                </div>
+                <span class="rating">4.8</span>
+              </div>
+              <p class="quote">“没有把脸修得太夸张，会先确认想要的长度和轮廓。成品干净清爽，拍照很好看，也不影响它日常活动。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>芝麻的主人</h3>
+                  <p class="pet">幼犬｜第一次洗护</p>
+                </div>
+                <span class="rating">5.0</span>
+              </div>
+              <p class="quote">“第一次来很紧张，店里先让它适应环境，再慢慢接触水和吹风机。整个过程比我想象中轻松很多。”</p>
+            </article>
+            <article class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-card-head">
+                <div>
+                  <h3>小鱼的主人</h3>
+                  <p class="pet">长毛猫｜轻微打结</p>
+                </div>
+                <span class="rating">4.9</span>
+              </div>
+              <p class="quote">“没有直接剃掉，先评估打结位置，再一点点开结。处理完毛顺了很多，也提醒了哪些部位以后要多梳。”</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>

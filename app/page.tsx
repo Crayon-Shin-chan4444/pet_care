@@ -51,7 +51,48 @@ const prices = [
   }
 ];
 
+const testimonials = [
+  {
+    name: "团团的主人",
+    pet: "8岁比熊｜皮肤敏感",
+    rating: "5.0",
+    text: "之前洗护后容易抓痒，这次护理前先看了皮肤状态，沐浴露也换成更温和的。回家两天都很放松，毛也蓬得很自然。"
+  },
+  {
+    name: "奶油的主人",
+    pet: "英短｜怕吹风",
+    rating: "4.9",
+    text: "店员会分段吹干，中间让它休息，不是一口气硬吹。接回来的时候情绪很稳定，耳朵和脚底也清理得很细。"
+  },
+  {
+    name: "豆包的主人",
+    pet: "柴犬｜换毛期",
+    rating: "5.0",
+    text: "换毛季家里到处都是毛，做完深层梳理后明显少很多。护理记录里还写了回家梳毛重点，这点特别贴心。"
+  },
+  {
+    name: "布丁的主人",
+    pet: "贵宾｜造型修剪",
+    rating: "4.8",
+    text: "没有把脸修得太夸张，会先确认想要的长度和轮廓。成品干净清爽，拍照很好看，也不影响它日常活动。"
+  },
+  {
+    name: "芝麻的主人",
+    pet: "幼犬｜第一次洗护",
+    rating: "5.0",
+    text: "第一次来很紧张，店里先让它适应环境，再慢慢接触水和吹风机。整个过程比我想象中轻松很多。"
+  },
+  {
+    name: "小鱼的主人",
+    pet: "长毛猫｜轻微打结",
+    rating: "4.9",
+    text: "没有直接剃掉，先评估打结位置，再一点点开结。处理完毛顺了很多，也提醒了哪些部位以后要多梳。"
+  }
+];
+
 export default function Home() {
+  const testimonialLoop = [...testimonials, ...testimonials];
+
   return (
     <>
       <nav
@@ -116,6 +157,36 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <section className="page-section overflow-hidden bg-soft">
+          <div className="section-head">
+            <h2>宠物主人反馈</h2>
+          </div>
+          <div className="mx-auto max-w-[1180px]">
+            <div className="testimonial-mask">
+              <div className="testimonial-track">
+                {testimonialLoop.map((item, index) => (
+                  <article
+                    className="testimonial-card"
+                    key={`${item.name}-${index}`}
+                    aria-hidden={index >= testimonials.length}
+                  >
+                    <div className="mb-5 flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="m-0 text-lg font-extrabold">{item.name}</h3>
+                        <p className="m-0 text-sm text-muted">{item.pet}</p>
+                      </div>
+                      <span className="rounded-full bg-leaf/10 px-3 py-1 text-sm font-extrabold text-leaf">
+                        {item.rating}
+                      </span>
+                    </div>
+                    <p className="m-0 text-muted">“{item.text}”</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="page-section bg-soft">
           <div className="section-head">
