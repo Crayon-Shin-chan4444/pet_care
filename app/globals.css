@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-paper font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply w-full rounded border border-line bg-white px-4 py-3 font-sans text-base font-normal text-ink outline-none transition;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-leaf ring-4 ring-leaf/10;
+  }
+}
+
+@layer components {
+  .page-section {
+    @apply px-[clamp(18px,5vw,72px)] py-16 md:py-20;
+  }
+
+  .section-head {
+    @apply mx-auto mb-8 flex w-full max-w-[1180px] flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-7;
+  }
+
+  .section-head h2 {
+    @apply m-0 max-w-[680px] text-3xl font-extrabold leading-tight tracking-normal md:text-5xl;
+  }
+
+  .section-head p {
+    @apply m-0 max-w-[420px] text-base text-muted;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-leaf px-5 font-bold text-white shadow-[0_12px_26px_rgba(47,123,101,0.24)] transition hover:-translate-y-0.5 hover:bg-[#276d59] focus:outline-none focus:ring-4 focus:ring-leaf/20;
+  }
+
+  .button-secondary {
+    @apply bg-white text-leaf shadow-[inset_0_0_0_1px_rgba(47,123,101,0.22)] hover:bg-soft;
+  }
+
+  .hero-bg {
+    background:
+      linear-gradient(90deg, rgba(18, 34, 32, 0.78), rgba(18, 34, 32, 0.44) 42%, rgba(18, 34, 32, 0.1)),
+      url("https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1800&q=85") center 38% / cover;
+  }
+
+  .service-card {
+    @apply relative min-h-[242px] overflow-hidden;
+  }
+
+  .service-card::before,
+  .service-card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  .service-card::before {
+    background-position: center;
+    background-size: cover;
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  .service-card::after {
+    background:
+      linear-gradient(110deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.74) 48%, rgba(255, 255, 255, 0.18) 100%),
+      linear-gradient(180deg, rgba(47, 123, 101, 0.1), rgba(47, 123, 101, 0.04));
+  }
+
+  .service-card > * {
+    @apply relative z-10;
+  }
+
+  .service-card span {
+    @apply bg-white/80 shadow-[0_8px_18px_rgba(47,123,101,0.12)] backdrop-blur;
+  }
+
+  .service-card h3,
+  .service-card p {
+    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.86);
+  }
+
+  #services .service-card:nth-child(1)::before {
+    background-image: url("/images/service-bath-bg.png");
+  }
+
+  #services .service-card:nth-child(2)::before {
+    background-image: url("/images/service-trim-bg.png");
+  }
+
+  #services .service-card:nth-child(3)::before {
+    background-image: url("/images/service-coat-bg.png");
+  }
+
+  #services .service-card:nth-child(4)::before {
+    background-image: url("/images/service-puppy-bg.png");
+  }
+}
